@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ManyGames</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111c33'/%3E%3Ctext x='32' y='45' font-size='38' font-weight='bold' text-anchor='middle' fill='%2338bdf8' font-family='Arial'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="toast" class="toast hidden"></div>
+
+  <section id="screen-home" class="screen">
+    <div class="home-card">
+      <h1>ManyGames</h1>
+      <p class="sub">Шашки, шахматы и настолки на 2–4 игроков. Играйте с друзьями через интернет.</p>
+      <label class="field">Ваше имя
+        <input id="name-input" maxlength="24" placeholder="Игрок" autocomplete="nickname">
+      </label>
+      <button id="btn-create" class="primary big">Создать комнату</button>
+      <div class="join-row">
+        <input id="code-input" maxlength="4" placeholder="КОД" autocapitalize="characters" spellcheck="false">
+        <button id="btn-join">Войти по коду</button>
+      </div>
+      <p id="home-hint" class="muted"></p>
+    </div>
+  </section>
+
+  <section id="screen-room" class="screen hidden">
+    <header class="topbar">
+      <div class="brand">ManyGames</div>
+      <div class="room-code">Комната <b id="room-code"></b></div>
+      <button id="btn-leave" class="ghost">Выйти</button>
+    </header>
+    <div class="room-layout">
+      <div class="panel">
+        <h2>Игроки <span id="player-count" class="muted"></span></h2>
+        <div id="room-players" class="players"></div>
+        <label id="host-only-wrap" class="host-only-option hidden">
+          <input id="host-only-toggle" type="checkbox">
+          <span>
+            <span class="host-only-title">Использовать этот ПК как хост</span>
+            <span id="host-only-hint" class="muted small">Не участвовать в играх — только наблюдать за ними.</span>
+          </span>
+        </label>
+      </div>
+      <div class="panel">
+        <h2>Игра</h2>
+        <div id="game-picker" class="games"></div>
+        <p id="room-pick-hint" class="muted"></p>
+        <button id="btn-start" class="primary big hidden">Начать игру</button>
+      </div>
+      <div class="panel invite">
+        <h2>Пригласить друзей</h2>
+        <div class="invite-row">
+          <span class="muted">Код:</span>
+          <b id="invite-code"></b>
+          <button id="btn-copy-code" class="ghost">Копировать</button>
+        </div>
+        <div class="invite-row">
+          <span class="muted">Ссылка:</span>
+          <code id="invite-link"></code>
+          <button id="btn-copy-link" class="ghost">Копировать</button>
+        </div>
+        <div class="invite-row">
+          <span class="muted">Интернет:</span>
+          <span id="tunnel-status">не включён</span>
+          <button id="btn-tunnel" class="ghost">Включить туннель</button>
+          <button id="btn-tunnel-refresh" class="ghost hidden">Обновить ссылку</button>
+        </div>
+        <p id="tunnel-hint" class="muted small"></p>
+        <div id="direct-block" class="direct-block hidden">
+          <div class="muted small">Прямые ссылки (без интернет-туннеля):</div>
+          <div id="direct-links" class="direct-links"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-game" class="screen hidden">
+    <header class="topbar">
+      <div class="brand" id="game-title"></div>
+      <div class="room-code">Комната <b id="game-code"></b></div>
+      <div id="conn-mode" class="conn"></div>
+      <button id="btn-game-leave" class="ghost">Выйти</button>
+    </header>
+    <div class="game-layout">
+      <div id="game-board" class="game-board"></div>
+      <aside class="game-side">
+        <div id="turn-banner" class="turn-banner"></div>
+        <div id="game-over" class="game-over hidden"></div>
+        <div id="game-players" class="players"></div>
+        <div id="game-info" class="muted small"></div>
+        <div id="host-controls" class="host-controls"></div>
+      </aside>
+    </div>
+  </section>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
